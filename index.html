@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One last thing, Sirrr</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Dancing+Script:wght@600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#7A1F4B;--rose:#E8A598;--gold:#F2C46D;--ink:#3B1630}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#FFF3E4,#F1E6FA 70%,#E9DDF6);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+h1,h2,.btn,.chip{font-family:'Baloo 2',Quicksand,sans-serif}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bg span{position:absolute;bottom:-40px;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+#card{position:relative;width:100%;max-width:400px;min-height:560px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:34px;box-shadow:0 20px 50px rgba(122,31,75,.18);padding:26px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;overflow:hidden}
+.in{animation:in .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateX(40px) scale(.94)}}
+.chip{background:linear-gradient(90deg,#FBE3DC,#EFE2F8);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--plum)}
+h1{font-size:29px;line-height:1.12;margin:0}
+h1 em{font-style:normal;color:var(--plum);display:block}
+p{margin:0;line-height:1.5;font-size:15px}
+.btn{border:0;cursor:pointer;color:#fff;font-size:17px;padding:13px 28px;border-radius:99px;background:linear-gradient(135deg,var(--plum),#B8456F 60%,var(--rose));box-shadow:0 10px 24px rgba(122,31,75,.35);position:relative;overflow:hidden;transition:transform .15s}
+.btn:active{transform:scale(.93)}
+.btn.soft{background:#fff;color:var(--plum);box-shadow:0 4px 14px rgba(122,31,75,.18)}
+.glow{animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(232,165,152,.35),0 10px 24px rgba(122,31,75,.35)}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.beat{font-size:64px;animation:beat 1s infinite}
+@keyframes beat{20%{transform:scale(1.25)}40%{transform:scale(.95)}60%{transform:scale(1.15)}}
+.float{animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(4deg)}}
+.line{opacity:0;animation:up .8s forwards}
+@keyframes up{from{transform:translateY(14px)}to{opacity:1}}
+.meter{width:100%;height:16px;background:#fff;border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 6px rgba(0,0,0,.1)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose),var(--plum));transition:width .3s}
+#face{font-size:84px;transition:transform .2s}
+.fc{width:100%;min-height:78px;perspective:700px;cursor:pointer}
+.fc div{position:relative;width:100%;min-height:78px;transition:transform .6s;transform-style:preserve-3d}
+.fc.on div{transform:rotateY(180deg)}
+.fc b,.fc span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:center;font-size:14.5px;line-height:1.4}
+.fc b{font-family:'Baloo 2';font-size:18px;color:var(--plum);background:linear-gradient(135deg,#FBE3DC,#EFE2F8);box-shadow:0 6px 16px rgba(122,31,75,.15)}
+.fc span{transform:rotateY(180deg);background:#fffdf8;box-shadow:0 6px 16px rgba(122,31,75,.15)}
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:99;animation:cf 1s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.row{display:flex;flex-direction:column;gap:10px;width:100%}
+.sig{font-family:'Dancing Script',cursive;font-size:26px;color:var(--plum)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="card"></div>
+
+<script>
+/* ===== CONFIG (publishable key only - never put the secret key here) ===== */
+const CFG={URL:'https://jxwubpsbliewmbgtppfp.supabase.co',KEY:'sb_publishable_J-mQBzUBe8oW1Bhzr66jRA_a9H3ZcS8',ME:'Yours Sirrrr',PAGE:'final'};
+
+/* ===== VISITOR + SESSION ===== */
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)});
+let vid,vn=1;
+try{vid=localStorage.getItem('vid');if(!vid){vid=uid();localStorage.setItem('vid',vid)}vn=+(localStorage.getItem('vn_final')||0)+1;localStorage.setItem('vn_final',vn)}catch(e){vid=vid||'nostore-'+uid()}
+const sid=uid(),ua=navigator.userAgent;
+const os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Other';
+const browser=/Instagram/.test(ua)?'Instagram':/FBAN|FBAV/.test(ua)?'Facebook':/WhatsApp/.test(ua)?'WhatsApp':/SamsungBrowser/.test(ua)?'Samsung Internet':/Edg/.test(ua)?'Edge':/OPR|Opera/.test(ua)?'Opera':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Other';
+const device=/iPad|Tablet/.test(ua)?'tablet':/Mobi|iPhone|Android/.test(ua)?'mobile':'desktop';
+const model=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':((ua.match(/Android[^;]*;\s*([^;)]+?)\s*(Build|\))/)||[])[1]||null);
+
+function send(table,row){
+  const h={apikey:CFG.KEY,'Content-Type':'application/json',Prefer:'return=minimal'};
+  if(!CFG.KEY.startsWith('sb_'))h.Authorization='Bearer '+CFG.KEY;
+  return fetch(CFG.URL+'/rest/v1/'+table,{method:'POST',keepalive:true,headers:h,body:JSON.stringify(row)})
+   .then(async r=>{if(!r.ok)console.error('SUPABASE FAIL',table,r.status,await r.text())}).catch(e=>console.error('SUPABASE NETWORK',e));
+}
+let t0=Date.now(),cur='start',ready;
+function log(event,detail){const row={session_id:sid,visitor_id:vid,event,screen:cur,detail:detail??null,ms_since_open:Date.now()-t0};(ready||Promise.resolve()).then(()=>send('final_events',row))}
+ready=send('final_sessions',{id:sid,visitor_id:vid,visit_no:vn,page:CFG.PAGE,device_type:device,device_model:model,os,browser,user_agent:ua,
+  screen_w:screen.width,screen_h:screen.height,viewport_w:innerWidth,viewport_h:innerHeight,pixel_ratio:devicePixelRatio,
+  language:navigator.language,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,referrer:document.referrer||null,url:location.href,
+  touch:navigator.maxTouchPoints>0,connection:(navigator.connection||{}).effectiveType||null,opened_at:new Date().toISOString()});
+log('page_open');
+document.addEventListener('visibilitychange',()=>log(document.hidden?'tab_hidden':'tab_visible'));
+addEventListener('pagehide',()=>log('page_close',String(Date.now()-t0)));
+/* every tap/click anywhere, with position, element and text (covers any "no"-type button too) */
+document.addEventListener('pointerdown',e=>{const t=e.target;log('tap',JSON.stringify({x:Math.round(e.clientX),y:Math.round(e.clientY),el:(t.id||t.className||t.tagName)+'',text:(t.textContent||'').trim().slice(0,25)}))},true);
+addEventListener('error',e=>log('js_error',String(e.message).slice(0,150)));
+
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s),card=$('#card');
+const bg=$('#bg');['💗','✨','🌸','⭐','🤍','🦋'].forEach(e=>{for(let k=0;k<3;k++){const s=document.createElement('span');s.textContent=e;s.style.cssText=`left:${Math.random()*95}%;font-size:${14+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;bg.append(s)}});
+function burst(x,y,n=26){const c=['#7A1F4B','#E8A598','#F2C46D','#9ED9C0','#FFD3B8','#B8A1E8'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${x}px;top:${y}px;background:${c[i%6]};--x:${(Math.random()-.5)*300}px;--y:${(Math.random()-.7)*300}px`;document.body.append(d);setTimeout(()=>d.remove(),1000)}}
+function ripple(e){const b=e.currentTarget,r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.cssText=`width:30px;height:30px;left:${e.clientX-r.left-15}px;top:${e.clientY-r.top-15}px`;b.append(d);setTimeout(()=>d.remove(),600)}
+function go(name,html,init){cur=name;log('screen_view');card.innerHTML=`<div class="in" style="display:contents">${html}</div>`;card.querySelectorAll('.btn').forEach(b=>b.addEventListener('pointerdown',ripple));init&&init()}
+const btn=(id,t,c='')=>`<button class="btn ${c}" id="${id}">${t}</button>`;
+const rain=n=>{for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*.6*Math.random(),10),i*280)};
+
+/* ===== SCREENS ===== */
+const S={};
+S.hello=()=>go('hello',`<span class="chip">✨ One last thing ✨</span><div class="beat float">🫶</div><h1>Sirrr, before you go home…</h1><p>I’m not here to fix anything or push anything. I just want to leave you with a few smiles first. 🤍</p>${btn('go','Okay, show me 💗','glow')}`,()=>$('#go').onclick=()=>{log('hello_continue');S.smile()});
+
+S.smile=()=>{let p=0;const F=['😐','🙂','😊','😄','😁','🥰'];go('smile',`<span class="chip">😊 Smile check</span><h1>Let’s charge your smile, Sirrr</h1><div id="face">😐</div><div class="meter"><i id="m"></i></div><p id="t">Smile loading… 0%</p>${btn('tap','Tap to smile 😊')}<div id="nx"></div>`,()=>{
+ $('#tap').onclick=e=>{p=Math.min(100,p+12);$('#m').style.width=p+'%';$('#face').textContent=F[Math.min(5,Math.floor(p/20))];$('#face').style.transform=`scale(${1+p/200})`;$('#t').textContent=p<100?`Smile loading… ${p}%`:'Smile fully charged! 🔋✨';burst(e.clientX,e.clientY,8);
+  if(p>=100){log('smile_full');$('#tap').remove();rain(6);$('#nx').innerHTML=btn('n','Continue 💗','glow');$('#n').addEventListener('pointerdown',ripple);$('#n').onclick=S.cards}}})};
+
+S.cards=()=>{const C=[['Remember #1','You carried this whole day with more strength than you know. I saw it.'],['Remember #2','Family maan jayegi, inshaAllah. Some things just need time, patience and respect.'],['Remember #3','Today you looked so gorgeous. Those eyes, those earrings… stole the show. 💎'],['Remember #4','Whatever happens, I’m on your side. Always.']];let seen=0;
+go('cards',`<span class="chip">💌 Tap each card</span>${C.map((c,i)=>`<div class="fc" data-i="${i}"><div><b>${c[0]} ✨</b><span>${c[1]}</span></div></div>`).join('')}<div id="nx"></div>`,()=>{
+ document.querySelectorAll('.fc').forEach(el=>el.onclick=e=>{if(el.classList.contains('on'))return;el.classList.add('on');seen++;log('card_flip','#'+(+el.dataset.i+1));burst(e.clientX,e.clientY,10);
+  if(seen==C.length){setTimeout(()=>{$('#nx').innerHTML=btn('n','One last page 🫶','glow');$('#n').addEventListener('pointerdown',ripple);$('#n').onclick=S.last},700)}})})};
+
+S.last=()=>{go('last',`<div class="beat">💖</div><h1>Go home with your head high, <em>Sirrr</em></h1><p class="line" style="animation-delay:.4s">You don’t have to be perfect for anyone. You are already enough.</p><p class="line" style="animation-delay:1.3s">I’m sorry for the stress. I mean it, with all my heart.</p><div class="sig line" style="animation-delay:2.2s">With all my love,<br>${CFG.ME} ❤️</div><p class="line" style="animation-delay:3s">How are you feeling right now?</p><div class="row line" style="animation-delay:3.2s"><button class="btn" data-r="smiling">I’m smiling 😊</button><button class="btn soft" data-r="need_time">I need some time 🤍</button><button class="btn soft" data-r="call_me">Call me later 📞</button></div>`,()=>{rain(8);
+ document.querySelectorAll('[data-r]').forEach(b=>{b.addEventListener('pointerdown',ripple);b.onclick=e=>{log('reply',b.dataset.r);burst(e.clientX,e.clientY,30);rain(6);
+  const M={smiling:'That smile is my favourite thing today. Thank you, Sirrr. 💗',need_time:'Take all the time you need. No pressure, ever. 🤍',call_me:'Okay. I’ll be right here. 📞💗'};
+  card.querySelector('.row').outerHTML=`<p class="line" style="animation-delay:.1s;font-weight:600;color:var(--plum)">${M[b.dataset.r]}</p>`}})})};
+
+S.hello();
+</script>
+</body>
+</html>
